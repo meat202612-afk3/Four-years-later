@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Across Four Years — 給未來的自己</title>
+<style>
+:root{color-scheme:dark;--bg:#06101f;--panel:rgba(13,29,51,.82);--line:rgba(165,196,235,.18);--muted:#9aacc5;--white:#edf4ff;--blue:#a9caff}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--white);font:15px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif;background:radial-gradient(ellipse at 50% -15%,#1a3760 0,transparent 55%),radial-gradient(ellipse at 85% 70%,rgba(26,65,106,.2),transparent 45%),#06101f;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 72%,#c9e2ff 99%,transparent),radial-gradient(2px 2px at 78% 24%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 63%,#fff 99%,transparent),radial-gradient(1px 1px at 54% 11%,#c9e2ff 99%,transparent),radial-gradient(1px 1px at 66% 84%,#fff 99%,transparent),radial-gradient(1px 1px at 35% 42%,#fff 99%,transparent);background-size:340px 290px}
+main{width:min(720px,calc(100% - 32px));margin:0 auto;padding:56px 0 48px;position:relative}
+header{text-align:center;margin-bottom:34px}.eyebrow{font-size:11px;letter-spacing:.24em;color:#9eb8d8}.orb{width:54px;height:54px;border:1px solid rgba(173,205,244,.35);border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;box-shadow:0 0 35px rgba(107,164,230,.15);color:#d6e7ff;font-size:21px}
+h1{font-weight:500;letter-spacing:.025em;font-size:clamp(30px,7vw,46px);line-height:1.2;margin:10px 0 12px}.subtitle{color:var(--muted);margin:0}.date-line{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:24px;color:#c5d6eb;font-size:12px;letter-spacing:.1em}.date-line span{color:#6884a8}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,32px);backdrop-filter:blur(14px);box-shadow:0 22px 70px rgba(0,0,0,.22);margin-top:18px}
+.tabs{display:flex;gap:8px;margin-bottom:24px}.tab{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;background:transparent;color:var(--muted);cursor:pointer;font:inherit}.tab.active{background:rgba(128,173,228,.13);border-color:rgba(169,202,255,.45);color:var(--white)}
+label{display:block;color:#c7d6e9;font-size:13px;margin:17px 0 7px}input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:rgba(3,12,24,.58);color:var(--white);padding:13px 14px;font:inherit;outline:none}input:focus,textarea:focus{border-color:#8db6ec;box-shadow:0 0 0 3px rgba(111,163,225,.12)}textarea{min-height:220px;resize:vertical;line-height:1.8}input[type=file]{padding:10px;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin:8px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary,.secondary{border-radius:11px;padding:12px 18px;font:inherit;cursor:pointer}.primary{border:1px solid #b3d0f4;background:#c4dcfa;color:#071426;font-weight:650;flex:1}.secondary{border:1px solid var(--line);background:transparent;color:#c9d9ee}.primary:disabled{opacity:.5;cursor:wait}.status{min-height:24px;margin-top:14px;font-size:13px;color:#b8d3f3}.status.error{color:#ffb9b9}.foot{margin:25px auto 0;max-width:560px;text-align:center;color:#7f93ad;font-size:12px}.hidden{display:none!important}.rule{height:1px;background:var(--line);margin:23px 0}.tiny{font-size:11px;color:#8095b1}
+@media(max-width:480px){main{padding-top:36px}.date-line{gap:7px;font-size:10px}.actions>*{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="orb">✦</div>
+  <div class="eyebrow">A PERSONAL TIME CAPSULE</div>
+  <h1>Across Four Years.</h1>
+  <p class="subtitle">寫給時間另一端的自己。</p>
+  <div class="date-line"><div><span>FROM</span> <b id="fromDate"></b></div><span>✧</span><div><span>TO</span> <b id="toDate"></b></div></div>
+</header>
+<section class="panel">
+  <div class="tabs">
+    <button class="tab active" id="writeTab" type="button">寫一封信</button>
+    <button class="tab" id="openTab" type="button">開啟膠囊</button>
+  </div>
+  <div id="writePane">
+    <label for="letterTitle">信件標題</label>
+    <input id="letterTitle" maxlength="100" placeholder="例如：致四年後的我">
+    <label for="letterBody">想對未來的自己說什麼？</label>
+    <textarea id="letterBody" placeholder="不用寫得完美。把現在的你留下來就好……"></textarea>
+    <label for="unlockDate">約定重讀日期（僅作提醒，不會自動鎖定）</label>
+    <input id="unlockDate" type="date">
+    <label for="password">設定解密密碼</label>
+    <input id="password" type="password" autocomplete="new-password" placeholder="請設定一組不容易猜到的密碼">
+    <p class="hint">密碼不會傳送到任何伺服器。請另外妥善保存；遺失密碼就無法還原信件。</p>
+    <div class="actions"><button class="primary" id="sealBtn" type="button">加密並下載膠囊</button></div>
+    <div class="status" id="writeStatus" role="status"></div>
+  </div>
+  <div id="openPane" class="hidden">
+    <p class="subtitle">選擇之前下載的 .capsule 檔案，再輸入當初設定的密碼。</p>
+    <label for="capsuleFile">加密膠囊檔案</label>
+    <input id="capsuleFile" type="file" accept=".capsule,.json,application/json">
+    <label for="openPassword">解密密碼</label>
+    <input id="openPassword" type="password" autocomplete="current-password" placeholder="輸入當初設定的密碼">
+    <div class="actions"><button class="primary" id="openBtn" type="button">解密並閱讀</button></div>
+    <div class="status" id="openStatus" role="status"></div>
+    <div id="revealed" class="hidden">
+      <div class="rule"></div>
+      <div class="eyebrow">MESSAGE RECOVERED</div>
+      <h2 id="revealedTitle" style="font-weight:500"></h2>
+      <p class="tiny" id="revealedMeta"></p>
+      <div id="revealedBody" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin-top:18px"></div>
+    </div>
+  </div>
+</section>
+<p class="foot">你的文字只在這個瀏覽器中處理。加密後的檔案由你自行保存。<br><span class="tiny">AES-256-GCM · PBKDF2-SHA-256 · 本機加密</span></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const now = new Date();
+const plusFour = new Date(now); plusFour.setFullYear(plusFour.getFullYear()+4);
+const fmt = d => `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+$('fromDate').textContent=fmt(now); $('toDate').textContent=fmt(plusFour);
+$('unlockDate').value=`${plusFour.getFullYear()}-${String(plusFour.getMonth()+1).padStart(2,'0')}-${String(plusFour.getDate()).padStart(2,'0')}`;
+function switchTab(open){$('writePane').classList.toggle('hidden',open);$('openPane').classList.toggle('hidden',!open);$('writeTab').classList.toggle('active',!open);$('openTab').classList.toggle('active',open)}
+$('writeTab').onclick=()=>switchTab(false); $('openTab').onclick=()=>switchTab(true);
+const enc = new TextEncoder(), dec = new TextDecoder();
+function b64(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(password,salt){
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+$('sealBtn').onclick=async()=>{
+ const title=$('letterTitle').value.trim(), body=$('letterBody').value, password=$('password').value;
+ const status=$('writeStatus'); status.className='status'; status.textContent='';
+ if(!body.trim()){status.textContent='先寫下一些想留下的文字吧。';return}
+ if(password.length<10){status.textContent='請使用至少 10 個字元的密碼。';return}
+ if(!crypto.subtle){status.textContent='目前環境不支援安全加密，請使用 HTTPS 網址或 localhost 開啟。';return}
+ const btn=$('sealBtn');btn.disabled=true;btn.textContent='正在加密…';
+ try{
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await derive(password,salt);
+  const payload={title,body,createdAt:new Date().toISOString(),unlockDate:$('unlockDate').value||null};
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)));
+  const capsule={format:'four-years-capsule',version:1,kdf:'PBKDF2-SHA-256',iterations:600000,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(ciphertext))};
+  const blob=new Blob([JSON.stringify(capsule,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`letter-${new Date().toISOString().slice(0,10)}.capsule`;a.click();URL.revokeObjectURL(url);
+  status.textContent='膠囊已加密並下載。請把檔案與密碼分開備份。';
+ }catch(e){status.textContent='加密失敗：'+e.message;status.classList.add('error')}
+ finally{btn.disabled=false;btn.textContent='加密並下載膠囊'}
+};
+$('openBtn').onclick=async()=>{
+ const status=$('openStatus');status.className='status';status.textContent='';$('revealed').classList.add('hidden');
+ const file=$('capsuleFile').files[0],password=$('openPassword').value;
+ if(!file||!password){status.textContent='請選擇膠囊檔案並輸入密碼。';return}
+ if(!crypto.subtle){status.textContent='目前環境不支援安全解密，請使用 HTTPS 網址或 localhost 開啟。';return}
+ const btn=$('openBtn');btn.disabled=true;btn.textContent='正在解密…';
+ try{
+  const capsule=JSON.parse(await file.text());
+  if(capsule.format!=='four-years-capsule'||capsule.version!==1)throw Error('檔案格式不正確。');
+  const key=await derive(password,unb64(capsule.salt));
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(capsule.iv)},key,unb64(capsule.data));
+  const message=JSON.parse(dec.decode(plain));
+  $('revealedTitle').textContent=message.title||'致未來的自己';
+  $('revealedMeta').textContent=`寫於 ${new Date(message.createdAt).toLocaleString()}${message.unlockDate?' · 約定重讀 '+message.unlockDate:''}`;
+  $('revealedBody').textContent=message.body;
+  $('revealed').classList.remove('hidden');status.textContent='解密成功。歡迎回來。';
+ }catch(e){status.textContent='無法解密。請確認檔案與密碼正確，且檔案未損毀。';status.classList.add('error')}
+ finally{btn.disabled=false;btn.textContent='解密並閱讀'}
+};
+</script>
+</body>
+</html>
